@@ -22,16 +22,16 @@ describe('Mediator Pattern Chat', () => {
     bob.send('Hi Alice!');
 
     assert.deepStrictEqual(alice.receivedMessages, [
-      { msg: 'Hi Alice!', sender: 'Bob' },
+      { message: 'Hi Alice!', senderName: 'Bob' },
     ]);
 
     assert.deepStrictEqual(bob.receivedMessages, [
-      { msg: 'Hello everyone!', sender: 'Alice' },
+      { message: 'Hello everyone!', senderName: 'Alice' },
     ]);
 
     assert.deepStrictEqual(charlie.receivedMessages, [
-      { msg: 'Hello everyone!', sender: 'Alice' },
-      { msg: 'Hi Alice!', sender: 'Bob' },
+      { message: 'Hello everyone!', senderName: 'Alice' },
+      { message: 'Hi Alice!', senderName: 'Bob' },
     ]);
   });
 });

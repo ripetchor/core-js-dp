@@ -19,8 +19,8 @@ export class ChatMediator {
    * @param {Participant} sender
    * @param {string} message
    */
-  notify(/* sender, message */) {
-    throw new Error('notify() must be implemented');
+  notify(sender, message) {
+    throw new Error('notify() must be implemented: ' + sender + ' ' + message);
   }
 }
 
@@ -34,7 +34,7 @@ export class Participant {
   mediator = null;
 
   /**
-   *  @type {{msg: string, sender: string}[]}
+   *  @type {{message: string, senderName: string}[]}
    */
   receivedMessages = [];
 
