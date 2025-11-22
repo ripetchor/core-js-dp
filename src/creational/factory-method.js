@@ -1,11 +1,18 @@
 import { throwNotImplementedError } from '../../utils/throw-not-implemented-error.js';
 
 /**
+ * =======================================================
+ * https://refactoring.guru/design-patterns/factory-method
+ * =======================================================
+ */
+
+/**
  * Base abstract class for all types of transport.
  * This is the core of the Factory Method pattern. Each concrete transport
  * must implement its own delivery behavior.
  *
  * @abstract
+ * @interface
  */
 export class Transport {
   /**
@@ -21,7 +28,6 @@ export class Transport {
 /**
  * Ship — a concrete product in the Factory Method pattern.
  * Used by sea logistics.
- * @extends Transport
  */
 export class Ship extends Transport {
   /**
@@ -36,7 +42,6 @@ export class Ship extends Transport {
 /**
  * Truck — a concrete product in the Factory Method pattern.
  * Used by road logistics.
- * @extends Transport
  */
 export class Truck extends Transport {
   /**
@@ -77,6 +82,7 @@ export class Logistics {
    */
   planDelivery() {
     const transport = this.createTransport();
+
     return transport.deliver();
   }
 }
