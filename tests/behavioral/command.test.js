@@ -9,7 +9,7 @@ import {
 } from '../../src/behavioral/command.js';
 import { optional } from '../../utils/optional.js';
 
-describe('Command Pattern - simple version', () => {
+describe('Command Pattern', () => {
   optional('should turn a device on', () => {
     const tv = new Device('TV');
     const remote = new RemoteControl();

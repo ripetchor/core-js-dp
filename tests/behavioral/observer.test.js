@@ -2,9 +2,9 @@ import assert from 'node:assert';
 import { describe } from 'node:test';
 import { optional } from '../../utils/optional.js';
 
-import { NewsAgency, Channel } from '../../src/behavioral/observer.js';
+import { Channel, NewsAgency } from '../../src/behavioral/observer.js';
 
-describe('Observer Pattern (Simplified)', () => {
+describe('Observer Pattern', () => {
   optional('observers are notified when subject changes', () => {
     const agency = new NewsAgency();
 

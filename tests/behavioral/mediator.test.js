@@ -7,7 +7,7 @@ import {
   Participant,
 } from '../../src/behavioral/mediator.js';
 
-describe('Mediator Pattern Chat', () => {
+describe('Mediator Pattern', () => {
   optional('messages are routed correctly via mediator', () => {
     const alice = new Participant('Alice');
     const bob = new Participant('Bob');

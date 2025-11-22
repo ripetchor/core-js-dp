@@ -4,7 +4,7 @@ import { describe } from 'node:test';
 import { Logger } from '../../src/creational/singleton.js';
 import { optional } from '../../utils/optional.js';
 
-describe('Logger Singleton', () => {
+describe('Singleton', () => {
   optional('should always return the same instance', () => {
     const logger1 = Logger.getInstance();
     const logger2 = Logger.getInstance();
