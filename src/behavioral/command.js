@@ -80,6 +80,7 @@ export class TurnOffCommand extends Command {
    */
   constructor(device) {
     super();
+
     this.device = device;
   }
 
@@ -100,7 +101,7 @@ export class RemoteControl {
    * @param {Command} command
    * @returns {string}
    */
-  pressButton(command) {
+  pressButton(/* command */) {
     throwNotImplementedError();
   }
 }
