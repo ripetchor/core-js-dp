@@ -1,8 +1,8 @@
 import assert from 'node:assert';
 import { describe } from 'node:test';
-import { optional } from '../../utils/optional.js';
 
 import { History, TextEditor } from '../../src/behavioral/memento.js';
+import { optional } from '../../utils/optional.js';
 
 describe('Memento Pattern', () => {
   optional('TextEditor saves and restores state correctly', () => {

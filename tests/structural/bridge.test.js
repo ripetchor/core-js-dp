@@ -1,10 +1,11 @@
 import assert from 'node:assert';
-import { describe, it } from 'node:test';
+import { describe } from 'node:test';
+
 import {
-  TV,
+  AdvancedRemoteControl,
   Radio,
   RemoteControl,
-  AdvancedRemoteControl,
+  TV,
 } from '../../src/structural/bridge.js';
 import { optional } from '../../utils/optional.js';
 

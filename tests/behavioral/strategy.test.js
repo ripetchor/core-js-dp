@@ -1,12 +1,12 @@
 import assert from 'node:assert';
 import { describe } from 'node:test';
-import { optional } from '../../utils/optional.js';
 
 import {
   FixedDiscountStrategy,
   NoDiscountStrategy,
   ShoppingCart,
 } from '../../src/behavioral/strategy.js';
+import { optional } from '../../utils/optional.js';
 
 describe('Strategy Pattern', () => {
   optional('NoDiscountStrategy returns full sum', () => {

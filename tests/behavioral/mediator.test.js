@@ -1,5 +1,6 @@
 import assert from 'node:assert';
 import { describe } from 'node:test';
+
 import { optional } from '../../utils/optional.js';
 
 import {
