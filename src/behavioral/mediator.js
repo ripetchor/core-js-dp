@@ -1,4 +1,4 @@
-import { throwNotImplementedError } from '../../utils/throw-not-implemented-error';
+import { throwNotImplementedError } from '../../utils/throw-not-implemented-error.js';
 
 /**
  * =================================================
