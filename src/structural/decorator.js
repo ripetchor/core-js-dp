@@ -18,7 +18,10 @@ export class Notifier {
    * @returns {string} - should return description of delivery
    */
   send(message) {
-    throw new Error('send(msg) must be implemented: ' + message);
+    throw new Error(
+      'Method "send" is abstract and must be implemented in a subclass' +
+        ` ${message}`
+    );
   }
 }
 

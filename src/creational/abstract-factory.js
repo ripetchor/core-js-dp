@@ -20,7 +20,9 @@ export class Chair {
    * @returns {string}
    */
   hasLegs() {
-    throw new Error('hasLegs() must be implemented');
+    throw new Error(
+      'Method "hasLegs" is abstract and must be implemented in a subclass'
+    );
   }
 
   /**
@@ -29,7 +31,9 @@ export class Chair {
    * @returns {string}
    */
   sitOn() {
-    throw new Error('sitOn() must be implemented');
+    throw new Error(
+      'Method "sitOn" is abstract and must be implemented in a subclass'
+    );
   }
 }
 
@@ -46,7 +50,9 @@ export class Sofa {
    * @returns {string}
    */
   lieOn() {
-    throw new Error('lieOn() must be implemented');
+    throw new Error(
+      'Method "lieOn" is abstract and must be implemented in a subclass'
+    );
   }
 }
 
@@ -106,7 +112,9 @@ export class FurnitureFactory {
    * @returns {Chair}
    */
   createChair() {
-    throw new Error('createChair() must be implemented');
+    throw new Error(
+      'Method "createChair" is abstract and must be implemented in a subclass'
+    );
   }
 
   /**
@@ -115,7 +123,9 @@ export class FurnitureFactory {
    * @returns {Sofa}
    */
   createSofa() {
-    throw new Error('createSofa() must be implemented');
+    throw new Error(
+      'Method "createSofa" is abstract and must be implemented in a subclass'
+    );
   }
 }
 

@@ -46,7 +46,9 @@ export class Command {
    * @returns {string}
    */
   execute() {
-    throw new Error('execute() must be implemented');
+    throw new Error(
+      'Method "execute" is abstract and must be implemented in a subclass'
+    );
   }
 }
 

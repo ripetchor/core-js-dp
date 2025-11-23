@@ -19,7 +19,10 @@ export class DiscountStrategy {
    * @returns {number} discounted total
    */
   calculate(items) {
-    throw new Error('calculate() must be implemented: ' + items);
+    throw new Error(
+      'Method "calculate" is abstract and must be implemented in a subclass' +
+        ` ${items}`
+    );
   }
 }
 
