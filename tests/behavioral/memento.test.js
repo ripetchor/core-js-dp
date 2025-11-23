@@ -2,6 +2,7 @@ import assert from 'node:assert';
 import { describe } from 'node:test';
 
 import { History, TextEditor } from '../../src/behavioral/memento.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Memento Pattern', () => {
@@ -23,5 +24,7 @@ describe('Memento Pattern', () => {
 
     editor.restore(history.pop());
     assert.strictEqual(editor.read(), 'Version 1');
+
+    assertNoComments(TextEditor);
   });
 });

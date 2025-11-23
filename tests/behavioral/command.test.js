@@ -7,6 +7,7 @@ import {
   TurnOffCommand,
   TurnOnCommand,
 } from '../../src/behavioral/command.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Command Pattern', () => {
@@ -17,6 +18,10 @@ describe('Command Pattern', () => {
 
     const result = remote.pressButton(command);
     assert.strictEqual(result, 'TV is ON');
+
+    [Device, RemoteControl, TurnOffCommand].forEach((fn) =>
+      assertNoComments(fn)
+    );
   });
 
   optional('should turn a device off', () => {
@@ -26,6 +31,10 @@ describe('Command Pattern', () => {
 
     const result = remote.pressButton(command);
     assert.strictEqual(result, 'Radio is OFF');
+
+    [Device, RemoteControl, TurnOffCommand].forEach((fn) =>
+      assertNoComments(fn)
+    );
   });
 
   optional('should work with multiple commands', () => {
@@ -37,5 +46,9 @@ describe('Command Pattern', () => {
 
     assert.strictEqual(remote.pressButton(on), 'TV is ON');
     assert.strictEqual(remote.pressButton(off), 'TV is OFF');
+
+    [Device, RemoteControl, TurnOffCommand].forEach((fn) =>
+      assertNoComments(fn)
+    );
   });
 });

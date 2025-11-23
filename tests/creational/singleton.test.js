@@ -2,6 +2,7 @@ import assert from 'node:assert';
 import { describe } from 'node:test';
 
 import { Logger } from '../../src/creational/singleton.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Singleton', () => {
@@ -15,5 +16,7 @@ describe('Singleton', () => {
 
     assert.strictEqual(Object.is(logger1, logger2), true);
     assert.strictEqual(Object.is(logger2, logger3), true);
+
+    assertNoComments(Logger);
   });
 });

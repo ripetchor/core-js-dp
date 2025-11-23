@@ -2,6 +2,7 @@ import assert from 'node:assert';
 import { describe } from 'node:test';
 
 import { Channel, NewsAgency } from '../../src/behavioral/observer.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Observer Pattern', () => {
@@ -21,6 +22,8 @@ describe('Observer Pattern', () => {
     agency.notify('More News!');
     assert.strictEqual(channel1.news, 'More News!');
     assert.strictEqual(channel2.news, 'More News!');
+
+    [NewsAgency, Channel].forEach((fn) => assertNoComments(fn));
   });
 
   optional('detached observers do not receive updates', () => {
@@ -37,5 +40,7 @@ describe('Observer Pattern', () => {
 
     assert.strictEqual(channel1.news, '');
     assert.strictEqual(channel2.news, 'News!');
+
+    [NewsAgency, Channel].forEach((fn) => assertNoComments(fn));
   });
 });

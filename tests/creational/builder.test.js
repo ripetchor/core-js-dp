@@ -6,6 +6,7 @@ import {
   House,
   StandardHouseBuilder,
 } from '../../src/creational/builder.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Builder Pattern', () => {
@@ -30,6 +31,8 @@ describe('Builder Pattern', () => {
     assert.ok(secondHouse instanceof House);
     assert.strictEqual(secondHouse.hasRoof, true);
     assert.deepStrictEqual(secondHouse.rooms, ['X']);
+
+    assertNoComments(StandardHouseBuilder);
   });
 
   optional('StandardHouseBuilder builds a complete house manually', () => {
@@ -48,6 +51,8 @@ describe('Builder Pattern', () => {
     assert.strictEqual(house.hasWalls, true);
     assert.strictEqual(house.hasRoof, true);
     assert.deepStrictEqual(house.rooms, ['Living room', 'Bedroom']);
+
+    assertNoComments(StandardHouseBuilder);
   });
 
   optional('Director builds a minimal house', () => {
@@ -59,6 +64,8 @@ describe('Builder Pattern', () => {
     assert.strictEqual(house.hasBasement, true);
     assert.strictEqual(house.hasWalls, true);
     assert.strictEqual(house.hasRoof, true);
+
+    [StandardHouseBuilder, Director].forEach((fn) => assertNoComments(fn));
   });
 
   optional('Director builds a full-featured house', () => {
@@ -71,5 +78,7 @@ describe('Builder Pattern', () => {
     assert.strictEqual(house.hasWalls, true);
     assert.strictEqual(house.hasRoof, true);
     assert.deepStrictEqual(house.rooms, ['Living room', 'Kitchen', 'Bedroom']);
+
+    [StandardHouseBuilder, Director].forEach((fn) => assertNoComments(fn));
   });
 });

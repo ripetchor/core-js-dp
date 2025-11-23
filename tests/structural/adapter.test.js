@@ -6,6 +6,7 @@ import {
   OldPaymentProcessor,
   PaymentAdapter,
 } from '../../src/structural/adapter.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Adapter Pattern', () => {
@@ -19,5 +20,7 @@ describe('Adapter Pattern', () => {
     const adapter = new PaymentAdapter(newProcessor);
 
     assert.strictEqual(adapter.pay(200), 'Paid 200 via new processor');
+
+    [NewPaymentProcessor, PaymentAdapter].forEach((fn) => assertNoComments(fn));
   });
 });

@@ -6,6 +6,7 @@ import {
   NoDiscountStrategy,
   ShoppingCart,
 } from '../../src/behavioral/strategy.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Strategy Pattern', () => {
@@ -15,6 +16,8 @@ describe('Strategy Pattern', () => {
     cart.addItem(30);
 
     assert.strictEqual(cart.calculateTotal(), 80);
+
+    [ShoppingCart, NoDiscountStrategy].forEach((fn) => assertNoComments(fn));
   });
 
   optional('FixedDiscountStrategy applies flat discount', () => {
@@ -23,6 +26,8 @@ describe('Strategy Pattern', () => {
     cart.addItem(30);
 
     assert.strictEqual(cart.calculateTotal(), 60);
+
+    [ShoppingCart, FixedDiscountStrategy].forEach((fn) => assertNoComments(fn));
   });
 
   optional('FixedDiscountStrategy does not go below 0', () => {
@@ -31,6 +36,8 @@ describe('Strategy Pattern', () => {
     cart.addItem(30);
 
     assert.strictEqual(cart.calculateTotal(), 0);
+
+    [ShoppingCart, NoDiscountStrategy].forEach((fn) => assertNoComments(fn));
   });
 
   optional('ShoppingCart allows switching strategies', () => {
@@ -45,5 +52,9 @@ describe('Strategy Pattern', () => {
 
     cart.setStrategy(new FixedDiscountStrategy(30));
     assert.strictEqual(cart.calculateTotal(), 50);
+
+    [ShoppingCart, NoDiscountStrategy, FixedDiscountStrategy].forEach((fn) =>
+      assertNoComments(fn)
+    );
   });
 });

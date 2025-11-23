@@ -9,6 +9,7 @@ import {
   VictorianFurnitureFactory,
   VictorianSofa,
 } from '../../src/creational/abstract-factory.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Abstract Factory Pattern', () => {
@@ -17,6 +18,10 @@ describe('Abstract Factory Pattern', () => {
 
     assert.ok(factory.createChair() instanceof VictorianChair);
     assert.ok(factory.createSofa() instanceof VictorianSofa);
+
+    [VictorianFurnitureFactory, VictorianChair, VictorianSofa].forEach((fn) =>
+      assertNoComments(fn)
+    );
   });
 
   optional('Modern factory creates Modern chair and sofa', () => {
@@ -24,5 +29,9 @@ describe('Abstract Factory Pattern', () => {
 
     assert.ok(factory.createChair() instanceof ModernChair);
     assert.ok(factory.createSofa() instanceof ModernSofa);
+
+    [ModernFurnitureFactory, ModernChair, ModernSofa].forEach((fn) =>
+      assertNoComments(fn)
+    );
   });
 });
