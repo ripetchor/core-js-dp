@@ -20,7 +20,9 @@ export class Device {
    * @returns {string} - should return e.g., 'TV is on'
    */
   turnOn() {
-    throw new Error('turnOn() must be implemented');
+    throw new Error(
+      'Method "turnOn" is abstract and must be implemented in a subclass'
+    );
   }
 
   /**
@@ -30,7 +32,9 @@ export class Device {
    * @returns {string} - should return e.g., 'TV is off'
    */
   turnOff() {
-    throw new Error('turnOff() must be implemented');
+    throw new Error(
+      'Method "turnOff" is abstract and must be implemented in a subclass'
+    );
   }
 }
 

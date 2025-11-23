@@ -42,13 +42,19 @@ export class House {
  */
 export class HouseBuilder {
   buildBasement() {
-    throw new Error('buildBasement() must be implemented');
+    throw new Error(
+      'Method "buildBasement" is abstract and must be implemented in a subclass'
+    );
   }
   buildWalls() {
-    throw new Error('buildWalls() must be implemented');
+    throw new Error(
+      'Method "buildWalls" is abstract and must be implemented in a subclass'
+    );
   }
   buildRoof() {
-    throw new Error('buildRoof() must be implemented');
+    throw new Error(
+      'Method "buildRoof" is abstract and must be implemented in a subclass'
+    );
   }
 
   /**
@@ -57,7 +63,10 @@ export class HouseBuilder {
    * @returns {this}
    */
   addRoom(room) {
-    throw new Error('addRoom() must be implemented: ' + room);
+    throw new Error(
+      'Method "addRoom" is abstract and must be implemented in a subclass' +
+        ` ${room}`
+    );
   }
 
   /**
@@ -65,7 +74,9 @@ export class HouseBuilder {
    * @returns {House}
    */
   getResult() {
-    throw new Error('getResult() must be implemented');
+    throw new Error(
+      'Method "getResult" is abstract and must be implemented in a subclass'
+    );
   }
 }
 

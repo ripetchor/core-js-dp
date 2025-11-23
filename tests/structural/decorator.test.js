@@ -7,6 +7,7 @@ import {
   PushNotifier,
   SMSNotifier,
 } from '../../src/structural/decorator.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Decorator Pattern', () => {
@@ -16,6 +17,8 @@ describe('Decorator Pattern', () => {
 
     assert.strictEqual(typeof result, 'string');
     assert.ok(result.includes('Hello'));
+
+    assertNoComments(BasicNotifier);
   });
 
   optional('EmailNotifier adds email delivery', () => {
@@ -25,6 +28,8 @@ describe('Decorator Pattern', () => {
     assert.strictEqual(typeof result, 'string');
     assert.ok(result.includes('Email'));
     assert.ok(result.includes('Hello'));
+
+    [EmailNotifier, BasicNotifier].forEach((fn) => assertNoComments(fn));
   });
 
   optional('SMSNotifier adds SMS delivery', () => {
@@ -34,6 +39,8 @@ describe('Decorator Pattern', () => {
     assert.strictEqual(typeof result, 'string');
     assert.ok(result.includes('SMS'));
     assert.ok(result.includes('Hello'));
+
+    [SMSNotifier, BasicNotifier].forEach((fn) => assertNoComments(fn));
   });
 
   optional('PushNotifier adds push delivery', () => {
@@ -43,6 +50,8 @@ describe('Decorator Pattern', () => {
     assert.strictEqual(typeof result, 'string');
     assert.ok(result.includes('Push'));
     assert.ok(result.includes('Hello'));
+
+    [PushNotifier, BasicNotifier].forEach((fn) => assertNoComments(fn));
   });
 
   optional('Multiple decorators combine correctly', () => {
@@ -56,5 +65,9 @@ describe('Decorator Pattern', () => {
     assert.ok(result.includes('SMS'));
     assert.ok(result.includes('Push'));
     assert.ok(result.includes('Hello'));
+
+    [PushNotifier, SMSNotifier, EmailNotifier, BasicNotifier].forEach((fn) =>
+      assertNoComments(fn)
+    );
   });
 });

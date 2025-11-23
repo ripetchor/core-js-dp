@@ -6,6 +6,7 @@ import {
   SeaLogistics,
   Transport,
 } from '../../src/creational/factory-method.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Factory Method Pattern', () => {
@@ -15,6 +16,8 @@ describe('Factory Method Pattern', () => {
 
     assert.ok(transport instanceof Transport);
     assert.strictEqual(logistics.planDelivery(), 'Delivering by sea');
+
+    assertNoComments(SeaLogistics);
   });
 
   optional('RoadLogistics should create Truck', () => {
@@ -23,5 +26,7 @@ describe('Factory Method Pattern', () => {
 
     assert.ok(transport instanceof Transport);
     assert.strictEqual(logistics.planDelivery(), 'Delivering by road');
+
+    assertNoComments(RoadLogistics);
   });
 });

@@ -7,6 +7,7 @@ import {
   ConcreteChatMediator,
   Participant,
 } from '../../src/behavioral/mediator.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 
 describe('Mediator Pattern', () => {
   optional('messages are routed correctly via mediator', () => {
@@ -34,5 +35,7 @@ describe('Mediator Pattern', () => {
       { message: 'Hello everyone!', senderName: 'Alice' },
       { message: 'Hi Alice!', senderName: 'Bob' },
     ]);
+
+    [Participant, ConcreteChatMediator].forEach((fn) => assertNoComments(fn));
   });
 });

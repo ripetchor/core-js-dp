@@ -20,7 +20,10 @@ export class ChatMediator {
    * @param {string} message
    */
   notify(sender, message) {
-    throw new Error('notify() must be implemented: ' + sender + ' ' + message);
+    throw new Error(
+      'Method "notify" is abstract and must be implemented in a subclass' +
+        ` ${sender}: ${message}`
+    );
   }
 }
 

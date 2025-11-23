@@ -21,7 +21,9 @@ export class Transport {
    * @returns {string}
    */
   deliver() {
-    throw new Error('deliver() must be implemented');
+    throw new Error(
+      'Method "deliver" is abstract and must be implemented in a subclass'
+    );
   }
 }
 
@@ -71,7 +73,9 @@ export class Logistics {
    * @returns {Transport}
    */
   createTransport() {
-    throw new Error('createTransport() must be implemented');
+    throw new Error(
+      'Method "createTransport" is abstract and must be implemented in a subclass'
+    );
   }
 
   /**

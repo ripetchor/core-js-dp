@@ -7,6 +7,7 @@ import {
   RemoteControl,
   TV,
 } from '../../src/structural/bridge.js';
+import { assertNoComments } from '../../utils/assert-no-comments.js';
 import { optional } from '../../utils/optional.js';
 
 describe('Bridge Pattern', () => {
@@ -21,6 +22,8 @@ describe('Bridge Pattern', () => {
     assert.strictEqual(typeof off, 'string');
     assert.ok(on.includes('TV'));
     assert.ok(off.includes('TV'));
+
+    [TV, RemoteControl].forEach((fn) => assertNoComments(fn));
   });
 
   optional('RemoteControl works with Radio', () => {
@@ -34,6 +37,8 @@ describe('Bridge Pattern', () => {
     assert.strictEqual(typeof off, 'string');
     assert.ok(on.includes('Radio'));
     assert.ok(off.includes('Radio'));
+
+    [Radio, RemoteControl].forEach((fn) => assertNoComments(fn));
   });
 
   optional('AdvancedRemoteControl can mute device', () => {
@@ -44,5 +49,7 @@ describe('Bridge Pattern', () => {
     assert.strictEqual(typeof muteMsg, 'string');
     assert.ok(muteMsg.includes('TV'));
     assert.ok(muteMsg.includes('muted'));
+
+    [TV, AdvancedRemoteControl].forEach((fn) => assertNoComments(fn));
   });
 });
