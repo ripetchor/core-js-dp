@@ -1,24 +1,25 @@
 {
   "name": "core-js-dp",
   "version": "1.0.0",
-  "description": "",
+  "description": "Core JS DP",
   "scripts": {
-    "test": "node --test",
+    "test": "npm run lint && node --test",
     "lint": "eslint ./src",
+    "lint:fix": "eslint ./src --fix",
     "format": "prettier . --write"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ripetchor/core-js-dp.git"
+    "url": "git+https://github.com/rolling-scopes-school/core-js-dp.git"
   },
   "keywords": [],
   "author": "ripetchor",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/ripetchor/core-js-dp/issues"
+    "url": "https://github.com/rolling-scopes-school/core-js-dp/issues"
   },
-  "homepage": "https://github.com/ripetchor/core-js-dp#readme",
+  "homepage": "https://github.com/rolling-scopes-school/core-js-dp#readme",
   "devDependencies": {
     "@eslint/js": "^9.39.1",
     "eslint": "^9.39.1",
